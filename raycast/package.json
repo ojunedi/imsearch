@@ -1,0 +1,80 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "imessage-semantic-search",
+  "title": "iMessage Semantic Search",
+  "description": "Semantic search across your macOS Messages history using local embeddings.",
+  "icon": "extension-icon.png",
+  "author": "ojunedi",
+  "license": "MIT",
+  "categories": ["Productivity", "Communication"],
+  "commands": [
+    {
+      "name": "search",
+      "title": "Search Messages",
+      "subtitle": "iMessage",
+      "description": "Semantic search across your iMessage history",
+      "mode": "view"
+    }
+  ],
+  "preferences": [
+    {
+      "name": "limit",
+      "title": "Max Results",
+      "description": "How many results to return per query",
+      "type": "textfield",
+      "default": "20",
+      "required": false
+    },
+    {
+      "name": "endpoint",
+      "title": "Sidecar Endpoint",
+      "description": "URL of the local imsearch vector-search sidecar",
+      "type": "textfield",
+      "default": "http://127.0.0.1:8765",
+      "required": false
+    },
+    {
+      "name": "ollamaEndpoint",
+      "title": "Ollama Endpoint",
+      "description": "URL of the local Ollama server",
+      "type": "textfield",
+      "default": "http://127.0.0.1:11434",
+      "required": false
+    },
+    {
+      "name": "pythonPath",
+      "title": "Python Path",
+      "description": "Python interpreter used to auto-spawn the sidecar",
+      "type": "textfield",
+      "default": "/Users/omerjunedi/Documents/agents/.venv/bin/python",
+      "required": false
+    },
+    {
+      "name": "imsearchDir",
+      "title": "imsearch Directory",
+      "description": "Directory containing the imsearch package (used as cwd for the spawned sidecar)",
+      "type": "textfield",
+      "default": "/Users/omerjunedi/Documents/agents/search",
+      "required": false
+    }
+  ],
+  "dependencies": {
+    "@raycast/api": "^1.80.0",
+    "@raycast/utils": "^1.17.0"
+  },
+  "devDependencies": {
+    "@raycast/eslint-config": "^1.0.11",
+    "@types/node": "20.8.10",
+    "@types/react": "18.3.3",
+    "eslint": "^8.57.0",
+    "prettier": "^3.3.3",
+    "typescript": "^5.4.5"
+  },
+  "scripts": {
+    "build": "ray build",
+    "dev": "ray develop",
+    "fix-lint": "ray lint --fix",
+    "lint": "ray lint",
+    "publish": "npx @raycast/api@latest publish"
+  }
+}
